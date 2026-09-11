@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact · Korrvox</title>
+<meta name="description" content="Get in touch with the Korrvox team about app support, bug reports, or feature requests. We read every message."/>
+<meta name="theme-color" content="#0a0c1a"/>
+<link rel="canonical" href="https://korrvox.com/contact.html"/>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Korrvox"/>
+<meta property="og:title" content="Contact · Korrvox"/>
+<meta property="og:description" content="Get in touch with the Korrvox team about app support, bug reports, or feature requests. We read every message."/>
+<meta property="og:url" content="https://korrvox.com/contact.html"/>
+<meta name="twitter:card" content="summary"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css"/>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-logo" href="index.html">KORRVOX</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="appstore appstore-sm" href="https://apps.apple.com/us/app/korrvox/id6776199431" target="_blank" rel="noopener" aria-label="Download Korrvox on the App Store">
+        <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+        <span>App Store</span>
+      </a>
+      <button class="ham" id="ham" type="button" aria-expanded="false" aria-controls="mob" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="mob-menu" id="mob">
+  <a href="index.html">Home</a>
+  <a href="features.html">Features</a>
+  <a href="how-it-works.html">How It Works</a>
+  <a href="about.html">About</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+  <a href="contact.html" aria-current="page">Contact</a>
+</div>
+
+<main id="main">
+  <div class="contact-wrap">
+    <span class="lbl">Get in Touch</span>
+    <h1>We'd love to hear from you.</h1>
+    <p class="csub">Bug report, feature idea, or just want to say something? We're a small team and we read every message.</p>
+
+    <form class="cform" id="cform" novalidate>
+      <div>
+        <label for="cf-name">Name</label>
+        <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required aria-describedby="err-cf-name"/>
+        <p class="field-error" id="err-cf-name" hidden></p>
+      </div>
+      <div>
+        <label for="cf-email">Email</label>
+        <input type="email" id="cf-email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="err-cf-email"/>
+        <p class="field-error" id="err-cf-email" hidden></p>
+      </div>
+      <div>
+        <label for="cf-subj">Topic</label>
+        <select id="cf-subj" name="topic" required aria-describedby="err-cf-subj">
+          <option value="" disabled selected>Select a topic…</option>
+          <option value="support">App Support</option>
+          <option value="bug">Bug Report</option>
+          <option value="feature">Feature Request</option>
+          <option value="other">General Question</option>
+        </select>
+        <p class="field-error" id="err-cf-subj" hidden></p>
+      </div>
+      <div>
+        <label for="cf-msg">Message</label>
+        <textarea id="cf-msg" name="message" placeholder="Tell us what's on your mind…" required aria-describedby="err-cf-msg"></textarea>
+        <p class="field-error" id="err-cf-msg" hidden></p>
+      </div>
+      <button class="send-btn" id="send-btn" type="submit">Send Message</button>
+    </form>
+
+    <div class="form-note" id="form-ok" role="status" tabindex="-1">
+      Message received.<br>Thank you. We'll be in touch soon.
+    </div>
+    <div class="form-note form-note-err" id="form-err" role="alert" tabindex="-1">
+      Something went wrong. Please email us at <a href="mailto:info@korrvox.com">info@korrvox.com</a>.
+    </div>
+
+    <div class="contact-detail">
+      <strong>Seven Kilo Enterprises LLC</strong><br>
+      <a href="mailto:info@korrvox.com">info@korrvox.com</a><br>
+      korrvox.com
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <div class="footer-logo">KORRVOX</div>
+    <div class="footer-sub">hide it in your heart</div>
+  </div>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+  <p class="footer-copy">© <span data-year>2026</span> Seven Kilo Enterprises LLC. Korrvox is a trademark of Seven Kilo Enterprises LLC.<br>
+  Apple, iPhone, iPad, iCloud, and App Store are trademarks of Apple Inc.<br>
+  The King James Version (KJV) and American Standard Version (ASV) are in the public domain.</p>
+  <p class="footer-seven">A product of Seven Kilo Enterprises LLC</p>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
