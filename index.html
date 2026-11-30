@@ -4,209 +4,264 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Korrvox · Hide It in Your Heart</title>
-<meta name="description" content="Korrvox is a scripture memorization app built around the power of your own voice. Record verses, loop them as you sleep, and carry the Word wherever you go."/>
-<meta name="theme-color" content="#0a0c1a"/>
+<meta name="description" content="Korrvox is a free scripture memorization app built around your own voice. Record a verse, loop it, say it back, and practice eight ways. Four Bibles built in."/>
+<meta name="theme-color" content="#06070d"/>
 <link rel="canonical" href="https://korrvox.com/"/>
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" type="image/png" href="assets/img/icon-128.png"/>
+<link rel="apple-touch-icon" href="assets/img/icon.png"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Korrvox"/>
 <meta property="og:title" content="Korrvox · Hide It in Your Heart"/>
-<meta property="og:description" content="A scripture memorization app for iPhone and iPad built around the power of your own voice. Record any verse, loop it back, and carry the Word with you."/>
+<meta property="og:description" content="Korrvox is a free scripture memorization app built around your own voice. Record a verse, loop it, say it back, and practice eight ways. Four Bibles built in."/>
 <meta property="og:url" content="https://korrvox.com/"/>
+<meta property="og:image" content="https://korrvox.com/assets/img/icon.png"/>
 <meta name="twitter:card" content="summary"/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css"/>
 </head>
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header>
-  <nav class="nav" aria-label="Main">
-    <a class="nav-logo" href="index.html">KORRVOX</a>
-    <ul class="nav-links">
-      <li><a href="index.html" aria-current="page">Home</a></li>
-      <li><a href="features.html">Features</a></li>
-      <li><a href="how-it-works.html">How It Works</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="privacy.html">Privacy</a></li>
-      <li><a href="terms.html">Terms</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <div class="nav-right">
-      <a class="appstore appstore-sm" href="https://apps.apple.com/us/app/korrvox/id6776199431" target="_blank" rel="noopener" aria-label="Download Korrvox on the App Store">
-        <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-        <span>App Store</span>
-      </a>
-      <button class="ham" id="ham" type="button" aria-expanded="false" aria-controls="mob" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+<header class="site-head">
+  <div class="wrap site-head__inner">
+    <a href="index.html" class="wordmark">
+      <img class="wordmark__icon" src="assets/img/icon-128.png" alt="" width="28" height="28">
+      Korrvox
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="features.html">Features</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a class="hide-sm" href="about.html">About</a>
+      <a class="hide-sm" href="contact.html">Contact</a>
+      <a class="hide-sm site-nav__get" href="https://apps.apple.com/us/app/korrvox/id6776199431" target="_blank" rel="noopener" aria-label="Download Korrvox on the App Store">Get the app</a>
+    </nav>
+  </div>
 </header>
-
-<div class="mob-menu" id="mob">
-  <a href="index.html" aria-current="page">Home</a>
-  <a href="features.html">Features</a>
-  <a href="how-it-works.html">How It Works</a>
-  <a href="about.html">About</a>
-  <a href="privacy.html">Privacy</a>
-  <a href="terms.html">Terms</a>
-  <a href="contact.html">Contact</a>
-</div>
 
 <main id="main">
 
-  <div class="hero">
-    <div class="hero-glow"></div>
-    <p class="hero-eye">Scripture Memorization App</p>
-    <h1 class="hero-wordmark">KORRVOX</h1>
-    <p class="hero-tagline">hide it in your heart</p>
-    <p class="hero-h">Memorize scripture through the power of your own voice.</p>
-    <p class="hero-p">Record yourself reading any verse. Loop it back continuously while you commute, work out, or fall asleep. The Word, becoming native to your life.</p>
-    <div class="pills">
-      <span class="pill">iPhone &amp; iPad</span>
-      <span class="pill"><b>Works offline</b></span>
-      <span class="pill">No trackers</span>
-      <span class="pill">KJV &amp; ASV included</span>
-    </div>
-    <div class="hero-actions">
-      <a class="appstore" href="https://apps.apple.com/us/app/korrvox/id6776199431" target="_blank" rel="noopener" aria-label="Download Korrvox on the App Store">
-        <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-        <span class="appstore-label"><small>Download on the</small>App Store</span>
-      </a>
-      <a class="btn btn-ghost" href="features.html">Explore Features</a>
-      <a class="btn btn-ghost" href="how-it-works.html">How It Works</a>
-    </div>
-    <div class="scroll-hint">Scroll</div>
-  </div>
-
-  <div class="vdiv" style="margin-bottom:56px"></div>
-
-  <!-- Screenshots -->
-  <section class="ss-wrap">
-    <div class="ss-head">
-      <span class="lbl">Inside the App</span>
-      <h2>See It in Action</h2>
-      <p>From finding a verse to hearing it back in your own voice.</p>
-    </div>
-    <div class="ss-row">
-      <div class="ss-item">
-        <div class="phone">
-          <div class="notch"></div>
-          <img src="assets/img/screenshots/bible-reader.png" width="560" height="1216" loading="lazy" decoding="async" alt="The Korrvox Bible with KJV, ASV, BSB and WEB translations, showing Psalm 23 search results with a Create Card button on each verse."/>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="hero__kicker"><b>New</b> Recite Aloud and two more Bibles</p>
+        <h1>Memorize scripture <span>in your own voice.</span></h1>
+        <p class="hero__lede">
+          Korrvox is a scripture memorization app built around one idea.
+          <strong>Record yourself reading a verse, then loop it back.</strong>
+          While you commute, work out, or fall asleep, the Word becomes native to your life.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="https://apps.apple.com/us/app/korrvox/id6776199431" target="_blank" rel="noopener" aria-label="Download Korrvox on the App Store">
+            <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            Download on the App Store
+          </a>
+          <a class="btn btn--ghost" href="#loop">See how it works</a>
         </div>
-        <div class="ss-cap">Tap a verse, make a card</div>
+        <p class="hero__note">Free for iPhone and iPad. No ads. No account.</p>
       </div>
-      <div class="ss-item">
+      <div class="hero__phone">
         <div class="phone">
-          <div class="notch"></div>
-          <img src="assets/img/screenshots/record-and-loop.png" width="560" height="1216" loading="lazy" decoding="async" alt="A Korrvox memory card for John 3:16 with voice recording, playback speed, and silence gap controls."/>
+          <img src="assets/img/screenshots/record-and-loop.png" width="560" height="1216"
+               alt="A Korrvox memory card for John 3:16 with voice recording, playback speed, and silence gap controls.">
         </div>
-        <div class="ss-cap">Record and loop</div>
-      </div>
-      <div class="ss-item">
-        <div class="phone">
-          <div class="notch"></div>
-          <img src="assets/img/screenshots/sequencer.png" width="560" height="1216" loading="lazy" decoding="async" alt="The Korrvox sequencer with Loop All Cards and Repeat Each Card play modes plus playback settings."/>
-        </div>
-        <div class="ss-cap">Build a playlist</div>
-      </div>
-      <div class="ss-item">
-        <div class="phone">
-          <div class="notch"></div>
-          <img src="assets/img/screenshots/library.png" width="560" height="1216" loading="lazy" decoding="async" alt="The Korrvox card library with memory verses from several translations, some marked as memorized."/>
-        </div>
-        <div class="ss-cap">Your library</div>
       </div>
     </div>
   </section>
 
-  <!-- Core features -->
-  <section style="padding:0 0 80px">
+  <!-- The loop demo -->
+  <section class="section" id="loop">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="lbl">What's Inside</span>
-        <h2>Essential Features</h2>
-      </div>
-      <div class="fg">
-        <div class="fc">
-          <div class="fc-bar" style="background:var(--gold)"></div>
-          <div class="fc-title">Your Voice, on Loop</div>
-          <p class="fc-body">Record yourself reading any verse. Loop it continuously with a customizable silence gap. Hearing your own voice accelerates memorization faster than reading alone.</p>
+      <p class="label">Listen, then recite</p>
+      <h2>Hearing a verse is half of it. The other half is saying it back.</h2>
+      <p class="section__intro">
+        Korrvox plays your recording, then leaves a silence gap before the next pass.
+        Use the gap to recite the verse out loud. Listen. Recite. Listen. Recite.
+      </p>
+
+      <div class="demo" id="demo">
+        <div class="demo__top">
+          <p class="demo__q">Try it. Silence gap after each pass:</p>
+          <div class="seg" role="group" aria-label="Silence gap">
+            <button type="button" data-gap="0">None</button>
+            <button type="button" data-gap="3">3 seconds</button>
+            <button type="button" data-gap="8" aria-pressed="true">Match recording</button>
+          </div>
         </div>
-        <div class="fc">
-          <div class="fc-bar" style="background:var(--purple)"></div>
-          <div class="fc-title">Sleep Looper</div>
-          <p class="fc-body">Fall asleep to scripture. Set a timer, layer background sounds like rain, ocean, white noise, or forest, and let the Word wash over you as you drift off.</p>
+
+        <div class="tl" aria-hidden="true">
+          <div class="tl__ruler">
+            <span style="left:0%">0s</span>
+            <span style="left:25%">12s</span>
+            <span style="left:50%">24s</span>
+            <span style="left:75%">36s</span>
+          </div>
+          <div class="tl__lane" id="lane"></div>
         </div>
-        <div class="fc">
-          <div class="fc-bar" style="background:var(--blue)"></div>
-          <div class="fc-title">Built-in Bible</div>
-          <p class="fc-body">Full KJV and ASV, offline, always. Browse, search, tap any verse, and create a memory card in seconds.</p>
-        </div>
-        <div class="fc">
-          <div class="fc-bar" style="background:var(--gold)"></div>
-          <div class="fc-title">Memory Games</div>
-          <p class="fc-body">First Letters mode shows only the first letter of each word. Peek-a-Boo hides the text until you drag to reveal. Practice until it's yours.</p>
-        </div>
-        <div class="fc">
-          <div class="fc-bar" style="background:var(--blue)"></div>
-          <div class="fc-title">Sequencer Playlists</div>
-          <p class="fc-body">String cards into a playlist. Loop them in sequence on your commute, your walk, your quiet time. Build a repertoire.</p>
-        </div>
-        <div class="fc">
-          <div class="fc-bar" style="background:var(--purple)"></div>
-          <div class="fc-title">Completely Private</div>
-          <p class="fc-body">No analytics. No third-party SDKs. Your cards and recordings live on your device. Even iCloud sync is optional.</p>
+
+        <p class="demo__readout" id="readout" aria-live="polite">An 8 second recording, with a gap to match. You hear the verse, then get 8 seconds to say it back.</p>
+        <div class="legend">
+          <span><i style="background:var(--blue)"></i>Your recording plays</span>
+          <span><i style="background:var(--accent)"></i>Silence, your turn to recite</span>
         </div>
       </div>
-      <p class="fg-more"><a href="features.html">View the full feature list →</a></p>
+
+      <div class="rules">
+        <div>
+          <h3>Record it once</h3>
+          <p>Read any verse into your phone. Prefer not to record? Pick a System Voice and Korrvox reads it for you.</p>
+        </div>
+        <div>
+          <h3>Set the gap</h3>
+          <p>Anywhere from 0 to 60 seconds between loops, or match the gap to the length of your recording.</p>
+        </div>
+        <div>
+          <h3>Put the phone down</h3>
+          <p>Audio keeps playing with the screen locked. Change the speed from 1x up to 2x as the verse settles in.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Callout -->
-  <div class="callout">
-    <h2>Nothing leaves your device.</h2>
-    <p>No account to create, no analytics, no trackers. Your cards and recordings stay where you made them.</p>
-    <div class="callout-actions">
-      <a class="appstore" href="https://apps.apple.com/us/app/korrvox/id6776199431" target="_blank" rel="noopener" aria-label="Download Korrvox on the App Store">
-        <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-        <span class="appstore-label"><small>Download on the</small>App Store</span>
-      </a>
-      <a class="btn btn-ghost" href="contact.html">Get in Touch</a>
-    </div>
-  </div>
+  <!-- Screens -->
+  <section class="section">
+    <div class="wrap">
+      <p class="label">In the app</p>
+      <h2>From finding a verse to hearing it back.</h2>
+      <p class="section__intro">Four screens cover most of what you'll do in Korrvox.</p>
 
-  <!-- Quote -->
-  <div class="qwrap">
-    <blockquote>"I have laid up thy word in my heart, that I might not sin against thee."</blockquote>
-    <p class="qattr">Psalm 119:11 (American Standard Version)<br><br>
-    Korrvox was built for one purpose: to help you hide the Word in your heart.</p>
-  </div>
+      <div class="screens">
+        <figure>
+          <div class="phone phone--sm"><img src="assets/img/screenshots/bible-reader.png" width="560" height="1216" loading="lazy" decoding="async" alt="The Korrvox Bible with KJV, ASV, BSB and WEB translations, showing Psalm 23 search results with a Create Card button on each verse."></div>
+          <figcaption><b>Tap a verse, make a card</b>Browse or search four built-in Bibles and turn any verse, or a whole range, into a memory card.</figcaption>
+        </figure>
+        <figure>
+          <div class="phone phone--sm"><img src="assets/img/screenshots/record-and-loop.png" width="560" height="1216" loading="lazy" decoding="async" alt="A Korrvox memory card for John 3:16 with voice recording, playback speed, and silence gap controls."></div>
+          <figcaption><b>Record and loop</b>Record your voice, pick a speed and a silence gap, then start the loop.</figcaption>
+        </figure>
+        <figure>
+          <div class="phone phone--sm"><img src="assets/img/screenshots/sequencer.png" width="560" height="1216" loading="lazy" decoding="async" alt="The Korrvox sequencer with Loop All Cards and Repeat Each Card play modes plus playback settings."></div>
+          <figcaption><b>Build a playlist</b>Loop all your cards in order, or repeat each one before moving on. Save the mix to use again.</figcaption>
+        </figure>
+        <figure>
+          <div class="phone phone--sm"><img src="assets/img/screenshots/library.png" width="560" height="1216" loading="lazy" decoding="async" alt="The Korrvox card library with memory verses from several translations, some marked as memorized."></div>
+          <figcaption><b>Your library</b>Every card in one searchable list. Mark verses as memorized and sort by what's due for review.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Details -->
+  <section class="section">
+    <div class="wrap">
+      <p class="label">What's inside</p>
+      <h2>Built to help you remember.</h2>
+
+      <div class="details">
+        <div class="detail">
+          <h3>Recite Aloud</h3>
+          <p>Say the verse from memory and Korrvox shows each word you said and each word you missed. It listens on your device only. Nothing is recorded or sent anywhere.</p>
+        </div>
+        <div class="detail">
+          <h3>8 ways to practice</h3>
+          <p>Recite Aloud, First Letters, Peek-a-Boo, Type It Out, Blank Fill-In, Scrambled Words, Fading Verse, and Word Bank. Your best scores are saved so you can watch yourself improve.</p>
+        </div>
+        <div class="detail">
+          <h3>Sleep Looper</h3>
+          <p>Fall asleep to scripture. Pick your cards, set a timer, and layer rain, river, fireplace, fan, or white noise under gentle music. It all stops when the timer runs out.</p>
+        </div>
+        <div class="detail">
+          <h3>Playlists and saved mixes</h3>
+          <p>Line up several cards and play them back to back, or repeat each one before moving on. Save your favorite mixes to use again.</p>
+        </div>
+        <div class="detail">
+          <h3>Background music</h3>
+          <p>Piano, classical, harp, acoustic, lo-fi, chill beats, and more. Music starts and stops with your verses, and a mixer balances it against your voice.</p>
+        </div>
+        <div class="detail">
+          <h3>Reminders and a streak</h3>
+          <p>Daily reminders with a random card or one you pick. A study streak and simple stats keep you going.</p>
+        </div>
+        <div class="detail detail--verse">
+          <div>
+            <h3>Made for one purpose</h3>
+            <p>Korrvox was built to help you hide the Word in your heart. Every feature exists to serve that: record, loop, recite, and return to the same verse until it stays.</p>
+          </div>
+          <div class="mini-verse">"I have laid up thy word in my heart, that I might not sin against thee."<small>Psalm 119:11, American Standard Version</small></div>
+        </div>
+      </div>
+      <p class="section__more"><a href="features.html">View the full feature list →</a></p>
+    </div>
+  </section>
+
+  <!-- Bible -->
+  <section class="section" id="bible">
+    <div class="wrap">
+      <p class="label">Built-in Bible</p>
+      <h2>The whole text, already on your phone.</h2>
+
+      <div class="library">
+        <div>
+          <p class="library__count">4</p>
+          <p>Complete Bibles stored in the app, all public domain. Nothing streams, so it all works in airplane mode.</p>
+        </div>
+        <ul class="cats">
+          <li><b>King James Version</b><span>KJV</span><p>First published in 1611.</p></li>
+          <li><b>American Standard Version</b><span>ASV</span><p>Published in 1901.</p></li>
+          <li><b>Berean Standard Bible</b><span>BSB</span><p>A modern translation, released into the public domain in 2023.</p></li>
+          <li><b>World English Bible</b><span>WEB</span><p>A modern English update of the American Standard Version.</p></li>
+          <li><b>Any other text</b><span></span><p>Type or paste any translation you prefer, or poems, speeches, prayers, and phrases in another language.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section">
+    <div class="wrap">
+      <div class="plain">
+        <h2>Your data stays yours.</h2>
+        <p>No account, no ads, no analytics, no trackers. Your cards and recordings stay on your device and in your own iCloud account, and you can back everything up to a single file you control. The <a href="privacy.html">privacy policy</a> is short and says exactly that.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="section closing">
+    <div class="wrap">
+      <img src="assets/img/icon.png" alt="Korrvox app icon" width="84" height="84" loading="lazy">
+      <h2>Hide it in your heart.</h2>
+      <p class="section__intro">Korrvox is free, with no ads and no subscriptions. Questions or ideas? We're a small team and we read every message.</p>
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="https://apps.apple.com/us/app/korrvox/id6776199431" target="_blank" rel="noopener" aria-label="Download Korrvox on the App Store">
+            <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            Download on the App Store
+          </a>
+        <a class="btn btn--ghost" href="contact.html">Get in touch</a>
+      </div>
+    </div>
+  </section>
 
 </main>
 
-<footer class="site-footer">
-  <div>
-    <div class="footer-logo">KORRVOX</div>
-    <div class="footer-sub">hide it in your heart</div>
+<footer class="site-foot">
+  <div class="wrap site-foot__inner">
+    <nav class="site-foot__links" aria-label="Footer">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="features.html">Features</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="site-foot__copy">
+      Korrvox is made by Seven Kilo Enterprises LLC.<br>
+      &copy; <span data-year>2026</span> Seven Kilo Enterprises LLC. Korrvox is a trademark of Seven Kilo Enterprises LLC.
+      Apple, iPhone, iPad, iCloud, and App Store are trademarks of Apple Inc.
+      The King James Version, American Standard Version, Berean Standard Bible, and World English Bible texts are in the public domain. World English Bible is a trademark of eBible.org.
+    </p>
   </div>
-  <nav class="footer-nav" aria-label="Footer">
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="features.html">Features</a>
-    <a href="how-it-works.html">How It Works</a>
-    <a href="about.html">About</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="terms.html">Terms</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-  <p class="footer-copy">© <span data-year>2026</span> Seven Kilo Enterprises LLC. Korrvox is a trademark of Seven Kilo Enterprises LLC.<br>
-  Apple, iPhone, iPad, iCloud, and App Store are trademarks of Apple Inc.<br>
-  The King James Version (KJV) and American Standard Version (ASV) are in the public domain.</p>
-  <p class="footer-seven">A product of Seven Kilo Enterprises LLC</p>
 </footer>
 
 <script src="assets/js/site.js"></script>

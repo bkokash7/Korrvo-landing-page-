@@ -4,9 +4,11 @@ Documentation of the Korrvox landing page as it currently exists in this reposit
 
 ## What this site is
 
-A marketing site for **Korrvox**, a scripture memorization app for **iPhone and iPad only** (no Apple Watch version exists, and the site contains no reference to one). The app is built around recording your own voice reading a verse and looping it back. Published by **Seven Kilo Enterprises LLC** (contact `info@korrvox.com`, domain `korrvox.com`). Ships with the King James Version and American Standard Version, both public domain.
+A marketing site for **Korrvox**, a scripture memorization app for **iPhone and iPad only** (no Apple Watch version exists, and the site contains no reference to one). The app is built around recording your own voice reading a verse and looping it back. Published by **Seven Kilo Enterprises LLC** (contact `info@korrvox.com`, domain `korrvox.com`). Ships with four public domain Bibles: the King James Version, American Standard Version, Berean Standard Bible, and World English Bible.
 
-**The site states no price and no pricing model.** There is deliberately nothing anywhere about cost, subscriptions, one-time purchase, tiers, or the app being free. Pricing lives on the App Store listing only. The single exception is the Terms "Purchases & Refunds" section, which says that Apple processes purchases and that refunds follow Apple's policy; it names no price and no purchase model. Keep it that way when editing copy.
+**The app is free, and the site says so** (since the 1.2 content update on 2026-11-30): free, no ads, no subscriptions, with an optional tip jar in Settings. The site names no tip amounts. Tips are covered in the Privacy "Tips" section and the Terms "Price, Tips & Refunds" section, both of which follow the wording of the app's own in-app Privacy and Terms screens.
+
+**The app is the source of truth for copy.** Feature claims, the Privacy Policy, and the Terms were brought in line with the app's own Info, Privacy, Terms, and Instructions screens (`InfoViews.swift` and `ContentView.swift` in the app project) and its 1.2 App Store description. When the app changes, update the site from those.
 
 App Store listing: `https://apps.apple.com/us/app/korrvox/id6776199431`
 
@@ -43,38 +45,46 @@ Verified 2026-09-11. Re-check before acting, since DNS changes.
 | `terms.html` | Terms of use |
 | `contact.html` | Contact form |
 | `assets/css/site.css` | Every style rule on the site |
-| `assets/js/site.js` | Mobile menu, copyright year, contact form |
-| `assets/img/favicon.svg` | Gold "K" on the dark background color, drawn as a path |
-| `assets/img/screenshots/*.png` | Four app screenshots, 560x1214 each |
+| `assets/js/site.js` | Home page loop demo, copyright year, contact form |
+| `assets/img/icon.png` | The app icon at 512px: apple-touch-icon, `og:image`, closing sections |
+| `assets/img/icon-128.png` | The app icon at 128px: favicon and header wordmark |
+| `assets/img/screenshots/*.png` | Four app screenshots, 560x1216 each |
 | `robots.txt` | Allows all crawlers, points at the sitemap |
 | `sitemap.xml` | All seven pages with absolute `https://korrvox.com/` URLs |
 | `README.md` | Two lines: repo title and subtitle |
 
+## Design
+
+Redesigned 2026-11-30 to share the layout system of the Mitivox site (`../Mitivox-`, `css/style.css`). The two stylesheets use the same class names for the same pieces, so a layout fix in one usually ports straight to the other. Korrvox differs in its tokens (gold accent instead of periwinkle), the loop demo, and the extra article, checklist, and form styles.
+
+Every page carries the same sticky header, and the same footer. Only the `aria-current="page"` marker differs between them.
+
+- **Header** (`.site-head`): the wordmark (app icon plus "Korrvox") on the left, and `.site-nav` pill links on the right: Features, How It Works, About, Contact, and a gold "Get the app" App Store link. About, Contact, and the App Store link carry `.hide-sm` and only show from `44rem` up. There is no hamburger and no mobile drawer. Privacy and Terms are reached from the footer.
+- **Footer** (`.site-foot`): one row of seven links, then the copyright and trademark lines.
+- **Sections** (`.section`): full-width bands separated by a hairline top border. Each opens with a small uppercase gold `.label`, a large `<h2>`, and an optional `.section__intro`. `.section--tight` is the shorter variant used on the Features page.
+
 ## Page inventory
 
-Every page carries the same fixed header nav, the same mobile drawer, and a byte-identical footer. Only the `aria-current="page"` marker differs between them.
-
 1. **Home** (`index.html`)
-   Hero: eyebrow "Scripture Memorization App", `<h1>` wordmark KORRVOX, tagline "hide it in your heart", subheading, description, four pills ("iPhone & iPad", "Works offline", "No trackers", "KJV & ASV included"), and three actions: App Store button (primary), "Explore Features", "How It Works". A "Scroll" hint is absolutely positioned at the bottom.
-   Then: a gold vertical divider, the screenshots section, a six-card "Essential Features" grid, a callout band ("Nothing leaves your device.") with an App Store button plus "Get in Touch", and a Psalm 119:11 quote block.
+   `.hero` with a kicker pill, the `<h1>` "Memorize scripture in your own voice.", a lede, the App Store button plus "See how it works", and a `.phone` frame holding the record-and-loop screenshot. Then six sections: the loop demo (`#loop`, with three `.rules` cells under it), the four `.screens` screenshots, a `.details` grid with a Psalm 119:11 `.mini-verse` card, the built-in Bible (`#bible`, a large "4" beside a `.cats` list of the four translations), the `.plain` privacy strip, and a centered `.closing` section with the app icon and both buttons.
 
 2. **Features** (`features.html`)
-   `.phead` intro, then seven `.fblock` sections, each an `<h2 class="fbhead">` plus a stack of `.frow` items: Memory Cards, Voice & Audio, Memory Games, Sequencer, Sleep Looper, Built-in Bible, Settings & Customization.
+   `.hero.hero--page` intro, then eight `.section.section--tight` blocks, each a `.label` (the category name), an `<h2>` sentence, and a two-column `.details` grid of `.detail` items: Memory Cards, Voice & Audio, 8 Ways to Practice, Sequencer, Sleep Looper, Built-in Bible, Stay on Track, Settings & Customization. Ends with a `.closing` section.
 
 3. **How It Works** (`how-it-works.html`)
-   An `<article>` with `<h1>` "Writing It on the Heart". Eight `<section class="article-section">` blocks, each led by an `<h2>`: The Challenge, What the Word Says, Not Memorization, The Athlete Analogy, How Your Brain Works With You, The Digital Age Problem, Practical Method. Contains `.scripture` pull quotes (Deuteronomy 6:6-7, Colossians 3:16, Psalm 119:11, all ASV), a `.tip-box` of memorization methods, and a closing `.article-closing` block signed "The Creator of Korrvox".
+   A `.doc.doc--article` page: an `<article>` with `<h1>` "Writing It on the Heart" and a `.doc__body` of seven `<section>` blocks, each led by an `<h2>`. Contains `.scripture` pull quotes (Deuteronomy 6:6-7, Colossians 3:16, Psalm 119:11, all ASV), a `.tip-box` of memorization methods, and a closing `.article-closing` block signed "The Creator of Korrvox".
 
 4. **About** (`about.html`)
-   `.legal-wrap` with `<h2>` sections: The App, The Developer, Bible Translations (KJV 1611, ASV 1901, both public domain), Contact.
+   A `.doc` page with `<h2>` sections: The App, The Developer, Bible Translations (KJV, ASV, BSB, WEB, all public domain, plus a note on other translations), Contact.
 
 5. **Privacy** (`privacy.html`)
-   "Effective Date: 2026". A six-item `.hi-grid` of checkmark highlights, then `<h2>` sections: Information We Collect, Microphone Access, iCloud, No Third-Party Sharing, Children's Privacy, Changes to This Policy, Contact.
+   A `.doc` page. "Last updated: November 2026". An intro line, a six-item `.checks` list, a `.toc`, then `<h2 id="s1">` to `s10`: Information We Collect, Microphone Access, Recite Aloud, iCloud, Backups, Tips, No Third-Party Sharing, Children's Privacy, Changes to This Policy, Contact.
 
 6. **Terms** (`terms.html`)
-   "Effective Date: 2026". A six-item `.hi-grid`, then `<h2>` sections: License, Bible Content, User Content, Prohibited Use, Purchases & Refunds, Disclaimer of Warranties, Limitation of Liability, Trademarks, Governing Law, Contact.
+   Same shape as Privacy, with thirteen sections: Agreement, License, Bible Content, User Content, Prohibited Use, Price, Tips & Refunds, Disclaimer of Warranties, Limitation of Liability, Trademarks, Governing Law (State of Florida), Severability, Changes to These Terms, Contact.
 
 7. **Contact** (`contact.html`)
-   A real `<form novalidate>` with Name, Email, Topic (`<select>`: App Support / Bug Report / Feature Request / General Question), and Message. Submits JSON via `fetch` to `https://formspree.io/f/xaqkepkj`. Success and error states are separate `.form-note` divs. Below the form is a static contact block.
+   A `.doc` page with a real `<form class="cform" novalidate>`: Name, Email, Topic (`<select>`: App Support / Bug Report / Feature Request / General Question), and Message. Submits JSON via `fetch` to `https://formspree.io/f/xaqkepkj`. Success and error states are separate `.form-note` divs. Below the form is a `.support-contact` card with the email address.
 
 ## Colors
 
@@ -82,73 +92,58 @@ Defined as custom properties on `:root` in `assets/css/site.css`.
 
 | Token | Value | Used for |
 |---|---|---|
-| `--bg` | `#0a0c1a` | `body` background, `.notch`, the `theme-color` meta value, favicon background |
-| `--bg2` | `#10132a` | `.phone` body, `.callout` gradient start, `<select>` option background |
-| `--bg3` | `#181b30` | `.pill`, `.callout` gradient end, hover state of `.fc` and `.frow`, form field backgrounds, `.form-note` |
-| `--card` | `#13162b` | `.fc`, `.frow`, `.tip-box`, `.hi-item`, `.contact-detail` |
-| `--border` | `rgba(255,255,255,0.07)` | Nearly every hairline border and the `.fg` grid lines |
-| `--gold` | `#c9a84c` | Primary accent: nav logo, `.lbl`, hero wordmark, active nav links, `.fc-title`, `.fbhead`, article and legal `<h1>`, `.article-section h2`, `.legal-body h2`, `.tip-box-title`, `.scripture` border and `cite`, footer logo |
-| `--blue` | `#4f6ef7` | All primary buttons (`.btn`, `.appstore`, `.send-btn`), some accent bars, `.hi-check`, body links in `.legal-body` and `.contact-detail` |
-| `--blue-d` | `#3d5de0` | Hover state for every blue button |
-| `--purple` | `#7b5ea7` | Accent bars on Sleep Looper, Sequencer, and Completely Private items |
-| `--text` | `#f0f0f8` | Body text, `h2`, `.frtitle`, contact `<h1>`, form input text |
-| `--t2` | `#c0c0d0` | `.btn-ghost`, blockquote text, `.article-section p`, `.scripture p`, `<strong>` inside prose |
-| `--t3` | `#8a8aaa` | Muted text: nav links, hero tagline and paragraph, `.fc-body`, `.frdesc`, `.legal-body p`, `.hi-text` |
-| `--t4` | `#56566a` | Dim text: mobile menu links, `.ss-cap`, `.qattr`, `.legal-eff`, footer nav and copyright, form labels |
-| `--t5` | `#2e2e42` | Very dim: input placeholders, `.scroll-hint`, `.footer-seven` |
+| `--bg` | `#06070d` | Page background, the `theme-color` meta value |
+| `--bg-2` | `#0b0d17` | Raised panels: `.demo`, `.plain`, `.toc`, `.tip-box`, `.support-contact` |
+| `--panel` | `#11131e` | Kicker pill, segmented control, nav hover, form fields |
+| `--panel-2` | `#181b29` | Current nav link, pressed segment |
+| `--line`, `--line-2` | white at 8% and 14% | Hairline borders and inset outlines |
+| `--text` | `#f0f0f8` | Headings and primary text |
+| `--text-2` | `#a6a9bd` | Body copy in sections |
+| `--text-3` | `#6f7389` | Muted text: notes, meta lines, footer copy, the grey half of the hero `<h1>` |
+| `--accent` | `#d4b25a` | Gold, matching the in-app wordmark: links, `.label`, solid buttons, checkmarks, scripture rule |
+| `--accent-hi` | `#e3c676` | Hover state for solid buttons |
+| `--accent-ink` | `#191304` | Text on gold |
+| `--blue` | `#4f6ef7` | The app's button blue. Used only for the "Listen" bars in the loop demo |
 | `--err` | `#f07070` | Field error messages and the form error note |
-| `--r` | `12px` | Border radius for `.fg` and `.article-closing` |
-| `--nav-h` | `56px` | Nav height, also the mobile drawer's top offset |
-
-Literals used outside the token set: `#fff` on button text; `rgba(10,12,26,0.94)` and `rgba(10,12,26,0.98)` for the translucent nav and drawer; assorted low-alpha whites (`.035`, `.05`, `.08`, `.13`, `.22`) for hover states and inner borders; low-alpha gold, blue, and purple in the hero glow, callout tint, scripture background, and `.article-closing` gradient.
 
 ## Fonts
 
-All three load from Google Fonts in a single request, with `preconnect` to both `fonts.googleapis.com` and `fonts.gstatic.com`.
-
-- **Cinzel** (serif, weights 400/600/700). Display and headings: nav logo (700), hero wordmark (700), `h2` and `.phead h1` (600), article and legal `<h1>` (600), `.fc-title`, `.fbhead`, `.article-section h2`, `.legal-body h2`, `.tip-box-title`, `.footer-logo`. Sizes run from 10px for small uppercase heads up to `clamp(40px, 12vw, 120px)` for the hero wordmark.
-- **Lora** (serif, roman and italic at 400/500). Editorial voice: `.intro`, hero tagline (italic) and subheading, blockquotes (italic), article subtitle (italic), `.article-section p`, `.scripture p` (italic), `.article-closing p`, `.contact-wrap .csub`, `.form-note`. Sizes 11px to `clamp(15px, 2.6vw, 21px)`.
-- **DM Sans** (sans-serif, optical-size axis, weights 300/400/500). The body default at weight 300, re-declared on buttons and form controls. Weight 500 for button labels, `.frtitle`, and `.pill b`.
-
-Fallbacks are the generic `serif` and `sans-serif` only.
+No web fonts. `--sans` is the system stack (San Francisco on Apple devices), used for everything. `--serif` (`ui-serif`, New York, Georgia) is used in italic for scripture only: `.scripture p`, `.mini-verse`, and `.closing blockquote`.
 
 ## Markup and conventions
 
-- **Shared chrome is duplicated, not templated.** The header, mobile drawer, and footer are copied verbatim into all seven files. This is deliberate: it keeps the site buildless and means nav and footer render without JavaScript. The cost is that changing a nav or footer link means editing seven files. A parity check is `sed -n '/<footer/,/<\/footer>/p' *.html` with `aria-current` stripped; all seven should hash identically.
-- **Landmarks.** Every page is `skip-link`, `<header>` with `<nav aria-label="Main">`, the drawer div, `<main id="main">`, then `<footer class="site-footer">` with `<nav aria-label="Footer">`.
-- **Navigation is real links.** Every nav, footer, and button link is an `<a href>` to a real file. There are no `onclick` handlers anywhere in the HTML. The current page is marked with `aria-current="page"`, which is also the CSS hook for the active style, so there is no separate `.active` class.
-- **Nav and drawer hold the same seven links** in the same order: Home, Features, How It Works, About, Privacy, Terms, Contact. The App Store button sits outside that list in `.nav-right`, alongside the hamburger.
-- **One breakpoint switches the nav** at `min-width: 960px`: below it the hamburger shows and `.nav-links` is hidden; above it the inline list shows and the hamburger is hidden. Content padding uses a separate `720px` breakpoint. The feature grid steps at `560px` and `860px`; the screenshot row resizes at `960px` and `1100px`.
-- **Class naming** is short, section-scoped abbreviation rather than BEM: `nav-*`, `mob-*`, `hero-*`, `ss-*` (screenshots), `fc-*` / `fg` (feature cards and grid), `fblock` / `fbhead` / `frow` / `frbar` / `frtitle` / `frdesc` (features page), `article-*`, `legal-*`, `hi-*` (highlight grid), `cform` / `cf-*` (contact fields), `footer-*`. Shared helpers: `.wrap`, `.lbl`, `.intro`, `.vdiv`, `.sec-head`, `.btn`, `.btn-ghost`, `.appstore`.
-- **The CSS is one file organized by banner comments** in the form `/* ── NAME ─── */`, in this order: TOKENS, RESET, SKIP LINK, NAV, APP STORE BUTTON, LAYOUT HELPERS, BUTTONS, HERO, SCREENSHOTS, FEATURE GRID, CALLOUT, QUOTE, FEATURES PAGE, ARTICLE, LEGAL / ABOUT, CONTACT, FOOTER.
-- **The App Store button** appears three times on the home page (nav, hero, callout) and once per interior page (nav). It uses an inline Apple glyph SVG marked `aria-hidden`, an explicit `aria-label="Download Korrvox on the App Store"`, and `target="_blank" rel="noopener"`. The `.appstore-sm` modifier is the compact nav variant.
-- **Heading order.** Exactly one `<h1>` per page. On the home page it is the hero wordmark; elsewhere it is the page title. Section headings are `<h2>`.
-- **The copyright year is dynamic.** The footer contains `<span data-year>2026</span>` and `site.js` overwrites the text with the current year on load. The hardcoded `2026` is the no-JavaScript fallback.
-- **Inline styles are limited to accent-bar colors** (`style="background:var(--gold)"` on `.fc-bar` and `.frbar`) and one margin on the home page divider. Everything else lives in the stylesheet.
+- **Shared chrome is duplicated, not templated.** The header and footer are copied verbatim into all seven files. This is deliberate: it keeps the site buildless and means nav and footer render without JavaScript. The cost is that changing a nav or footer link means editing seven files. A parity check is `sed -n '/<footer/,/<\/footer>/p' *.html` with `aria-current` stripped; all seven should hash identically.
+- **Landmarks.** Every page is `skip-link`, `<header class="site-head">` with `<nav aria-label="Main">`, `<main id="main">`, then `<footer class="site-foot">` with `<nav aria-label="Footer">`.
+- **Navigation is real links.** There are no `onclick` handlers anywhere in the HTML. The current page is marked with `aria-current="page"`, which is also the CSS hook for the active style.
+- **Class naming** is BEM-ish and shared with the Mitivox site: `site-head__inner`, `hero__lede`, `btn--solid`, `doc__body`, and so on. The article keeps three older names: `.scripture`, `.tip-box`, `.article-closing`.
+- **The CSS is one file organized by banner comments** in the form `/* ── NAME ─── */`.
+- **Buttons** are `.btn` with `.btn--solid` (gold) or `.btn--ghost` (outlined). The App Store button is a `.btn--solid` with an inline Apple glyph SVG marked `aria-hidden`, an explicit `aria-label="Download Korrvox on the App Store"`, and `target="_blank" rel="noopener"`. It appears in the header on every page, twice on Home, and once at the foot of Features.
+- **Heading order.** Exactly one `<h1>` per page. Section headings are `<h2>`, items inside them `<h3>`.
+- **The copyright year is dynamic.** The footer contains `<span data-year>2026</span>` and `site.js` overwrites the text with the current year on load.
+- **Inline styles are limited to** the ruler tick positions and the two legend swatches in the loop demo.
 
 ## JavaScript
 
 `assets/js/site.js` is one IIFE in strict mode and does exactly three things. No library, no framework.
 
-1. **Mobile menu.** Toggles `.open` on `#mob` and keeps `aria-expanded` on `#ham` in sync. Closes on Escape (returning focus to the button), on an outside click, and when the viewport crosses `960px`.
+1. **Loop demo.** Runs only when `#lane` exists (Home). Builds six "Listen" and six "Recite" bars for an 8 second recording across a 48 second lane, and repositions them when a silence gap button (None, 3 seconds, Match recording) is pressed. Updates the `#readout` sentence, including how many passes fit in a 10 minute walk.
 2. **Copyright year.** Writes the current year into every `[data-year]` element.
 3. **Contact form.** Returns early if `#cform` is absent, so the same file is safe on all seven pages. Validates all four fields including Topic, checks email shape with `/^[^\s@]+@[^\s@]+\.[^\s@]+$/`, writes messages into per-field `#err-*` elements, sets `aria-invalid`, focuses the first invalid field, and clears each error as the user edits it. Only on a clean pass does it POST to Formspree and swap the form for the success or error note.
 
 ## Assets
 
-- **Screenshots** live in `assets/img/screenshots/`, named for what they show rather than their source filename: `bible-reader.png`, `record-and-loop.png`, `sequencer.png`, `library.png`. All four are 560x1214, downscaled from 1179x2556 iPhone captures. Each is rendered inside a `.phone` frame with a `.notch` bar, carries explicit `width`/`height` attributes to reserve layout space, and uses `loading="lazy"` plus `decoding="async"`.
-- **The favicon** is `assets/img/favicon.svg`, a gold `K` path on a rounded `#0a0c1a` square. It is referenced as `type="image/svg+xml"`. There is no `.ico` fallback and no PNG apple-touch-icon.
+- **Screenshots** live in `assets/img/screenshots/`, named for what they show: `bible-reader.png`, `record-and-loop.png`, `sequencer.png`, `library.png`. All four are 560x1216. Each is rendered inside a `.phone` frame (`.phone--sm` in the screenshots row) and carries explicit `width`/`height` attributes. All but the hero image use `loading="lazy"`.
+- **The app icon** is the light-appearance icon from the Xcode asset catalog, exported at 512px and 128px.
 - All asset references are **relative with no leading slash** (`assets/css/site.css`), so the site works served from a domain root or from a subpath.
 
 ## Known gaps
 
 Listed only.
 
-- `og:image` is not set on any page. Shared links will render a card with title and description but no image. The screenshots are 560x1214 portrait, which is the wrong aspect for the 1200x630 an Open Graph image wants, so none of them was wired up as a substitute.
+- `og:image` is the square app icon on every page. There is no 1200x630 social card.
 - Canonical URLs, `og:url`, and `sitemap.xml` all hardcode `https://korrvox.com/` with `.html` extensions. If the site is served from a different host, or the host rewrites to extensionless URLs, those absolute URLs need updating together.
 - The screenshots are PNGs totalling roughly 725KB. They are lazy-loaded and below the fold, but no WebP or AVIF variant exists and no `srcset` is provided.
-- Privacy and Terms both say "Effective Date: 2026" with no month or day.
-- The `.hi-check` checkmark is the literal character `✓` in a `<span aria-hidden="true">` rather than an icon or pseudo-element.
+- The How It Works article was not touched in the 1.2 content update. It does not mention Recite Aloud or the other practice modes.
 - **The site contains zero em dashes, deliberately.** All 54 were rewritten into commas, colons, periods, or parentheses so the copy does not read as machine-generated. En dashes survive only in genuine numeric ranges (`0–60` seconds, `Deuteronomy 6:6–7`). Keep new copy em-dash-free; `grep -c '—' *.html` should return 0 for every file.
 - There is no 404 page.
 - The contact form posts to Formspree from the browser with no spam honeypot or rate limit beyond whatever Formspree applies.

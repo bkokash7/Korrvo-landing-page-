@@ -1,36 +1,67 @@
 (function () {
   'use strict';
 
-  /* ── Mobile menu ──────────────────────────── */
-  var ham = document.getElementById('ham');
-  var mob = document.getElementById('mob');
+  /* ── Loop demo (home page) ────────────────── */
+  var lane = document.getElementById('lane');
+  if (lane) {
+    // The lane shows 48 seconds of an 8 second recording on loop.
+    var SPAN = 48, REC = 8, PASSES = 6;
+    var readout = document.getElementById('readout');
+    var gapButtons = document.querySelectorAll('#demo .seg button');
+    var voices = [], gaps = [];
 
-  function setMenu(open) {
-    if (!ham || !mob) return;
-    mob.classList.toggle('open', open);
-    ham.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
+    for (var i = 0; i < PASSES; i++) {
+      var v = document.createElement('div');
+      v.className = 'tl__bar tl__bar--voice';
+      v.innerHTML = '<span>Listen</span>';
+      var g = document.createElement('div');
+      g.className = 'tl__bar tl__bar--gap';
+      g.innerHTML = '<span>Recite</span>';
+      lane.appendChild(v);
+      lane.appendChild(g);
+      voices.push(v);
+      gaps.push(g);
+    }
 
-  if (ham && mob) {
-    ham.addEventListener('click', function () {
-      setMenu(ham.getAttribute('aria-expanded') !== 'true');
-    });
+    var pct = function (sec) { return (sec / SPAN * 100) + '%'; };
 
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && ham.getAttribute('aria-expanded') === 'true') {
-        setMenu(false);
-        ham.focus();
+    var render = function (gap) {
+      var laneWidth = lane.getBoundingClientRect().width;
+      var px = function (sec) { return sec / SPAN * laneWidth; };
+      for (var n = 0; n < PASSES; n++) {
+        var start = n * (REC + gap);
+        voices[n].style.left = pct(start);
+        voices[n].style.width = pct(REC);
+        voices[n].classList.toggle('is-tiny', px(REC) < 52);
+        gaps[n].style.left = pct(start + REC);
+        gaps[n].style.width = pct(gap);
+        gaps[n].classList.toggle('is-empty', gap === 0);
+        gaps[n].classList.toggle('is-tiny', px(gap) < 56);
       }
-    });
+      var perWalk = Math.floor(600 / (REC + gap));
+      var lead = gap === 0
+        ? 'An 8 second recording with no gap. The verse plays back to back.'
+        : gap === REC
+          ? 'An 8 second recording, with a gap to match. You hear the verse, then get <strong>8 seconds</strong> to say it back.'
+          : 'An 8 second recording with a <strong>' + gap + ' second</strong> gap. You hear the verse, then get a short pause before it plays again.';
+      readout.innerHTML = lead + ' On a 10 minute walk, that is <strong>' + perWalk + ' times</strong> through.';
+    };
 
-    document.addEventListener('click', function (e) {
-      if (ham.getAttribute('aria-expanded') !== 'true') return;
-      if (!mob.contains(e.target) && !ham.contains(e.target)) setMenu(false);
-    });
+    var currentGap = function () {
+      var on = document.querySelector('#demo .seg [aria-pressed="true"]');
+      return on ? +on.getAttribute('data-gap') : REC;
+    };
 
-    window.matchMedia('(min-width: 960px)').addEventListener('change', function (e) {
-      if (e.matches) setMenu(false);
+    Array.prototype.forEach.call(gapButtons, function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(gapButtons, function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        render(+b.getAttribute('data-gap'));
+      });
     });
+    window.addEventListener('resize', function () { render(currentGap()); });
+    render(currentGap());
   }
 
   /* ── Copyright year ───────────────────────── */
