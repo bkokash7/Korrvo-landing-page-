@@ -1,0 +1,41 @@
+# Korrvox
+
+> Korrvox is a free scripture memorization app for iPhone and iPad. You record yourself reading a Bible verse, Korrvox loops it back with a silence gap after each pass so you can say it back, and eight practice modes (including Recite Aloud, which listens on device and marks the words you missed) test what has stuck. Four complete public domain Bibles are built in (KJV, ASV, BSB, WEB) and work offline. No ads, no subscriptions, no account, no analytics. Made by Seven Kilo Enterprises LLC, a small independent software company in Florida.
+
+- Price: free, with an optional tip jar in Settings. No ads and no subscriptions.
+- Platforms: iPhone and iPad, iOS and iPadOS 17.6 or later. There is no Android, web or Apple Watch version.
+- Current version: 1.2 (December 2026). First released September 2026.
+- App Store: https://apps.apple.com/us/app/korrvox/id6776199431
+- Website: https://www.korrvox.com/
+- Contact: info@korrvox.com
+- Category: Education. Age rating 4+. English.
+
+## What it does
+
+- Record your own voice reading a verse, or let a System Voice read it, then loop it while you commute, work out or fall asleep. Audio keeps playing with the screen locked.
+- Silence gap of 0 to 60 seconds after each pass, or matched to the length of the recording, so you can recite the verse out loud between passes.
+- Playback speed 1x, 1.2x, 1.5x, 1.8x or 2x. Optional background music (piano, classical, harp, acoustic, lo-fi, chill beats) with a volume mixer.
+- 8 ways to practice: Recite Aloud, First Letters, Peek-a-Boo, Type It Out, Blank Fill-In (easy, medium, hard), Scrambled Words, Fading Verse and Word Bank. Best scores are saved.
+- Built-in Bible: King James Version (1611), American Standard Version (1901), Berean Standard Bible (public domain since 2023) and World English Bible. Browse, search by keyword or reference, and turn any verse or range into a memory card in one tap.
+- Any other text: type or paste other translations, poems, speeches, prayers or phrases in another language.
+- Sequencer: playlists of cards, Loop All or Repeat Each, saved mixes.
+- Sleep Looper: pick cards, set a timer, layer one of 9 background sounds (white noise, brown noise, rain, river, fireplace, fan and more) and gentle music.
+- Daily reminders, a study streak and stats.
+- iCloud sync between iPhone and iPad, and backup and restore to a single file.
+- Privacy: no analytics, ads, trackers or third-party SDKs. Cards and recordings stay on the device and in the user's own iCloud account. Built only with Apple frameworks (SwiftUI, SwiftData, AVFoundation, CloudKit, StoreKit).
+
+## Good fit for
+
+- People who want to memorize Bible verses, Psalms or longer passages by hearing them in their own voice.
+- Auditory learners, commuters, and people who want scripture playing as they fall asleep.
+- Families and church memory verse programs.
+
+## Pages
+
+- [Home](https://www.korrvox.com/): overview, loop demo, screenshots and frequently asked questions
+- [Features](https://www.korrvox.com/features): the full feature list
+- [How It Works](https://www.korrvox.com/how-it-works): "Writing It on the Heart", why scripture memorization matters and a practical method for using Korrvox
+- [About](https://www.korrvox.com/about): the app, the developer and the Bible translations
+- [Privacy Policy](https://www.korrvox.com/privacy)
+- [Terms of Use](https://www.korrvox.com/terms)
+- [Contact](https://www.korrvox.com/contact)

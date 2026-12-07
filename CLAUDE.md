@@ -14,7 +14,7 @@ App Store listing: `https://apps.apple.com/us/app/korrvox/id6776199431`
 
 ## Architecture
 
-A **buildless static multi-page site**. Seven real `.html` files at the repo root, one shared stylesheet, one shared script. There is no bundler, no framework, no build step, and no server-side component. Deploy by serving the repo root as-is.
+A **buildless static multi-page site**. Seven real `.html` files (plus `404.html`) at the repo root, one shared stylesheet, one shared script. There is no bundler, no framework, no build step, and no server-side component. Deploy by serving the repo root as-is.
 
 The site previously was a single `index.html` that toggled seven `<div class="page">` sections with JavaScript. That has been replaced: each page is now a real document with its own URL, title, meta description, and canonical link, reachable without JavaScript.
 
@@ -22,16 +22,17 @@ The site previously was a single `index.html` that toggled seven `<div class="pa
 
 **GitHub repo → Cloudflare Pages.** The Pages project is `korrvox-landing-page`, serving `korrvox-landing-page.pages.dev`. Pushing to `main` triggers the deploy. There is no build step to configure: Cloudflare serves the repo root as static files. No `CNAME` file is needed, since that is a GitHub Pages mechanism, not a Cloudflare one.
 
-**Canonical host is the apex, `https://korrvox.com/`.** `www` should 301 to it. Every `rel="canonical"`, `og:url`, and `sitemap.xml` entry is written against the apex, so if that decision ever flips to `www`, all seven pages plus the sitemap have to change together.
+**Canonical host is `https://www.korrvox.com/`, with extensionless URLs** (`/features`, `/how-it-works`, ...). Switched from the apex on 2026-12-07 because the apex still did not connect (certificate mismatch), and Cloudflare Pages 308-redirects `/features.html` to `/features`. Every `rel="canonical"`, `og:url`, `og:image`, JSON-LD URL, `sitemap.xml`, `robots.txt`, `llms.txt` and `indexnow.py` uses `www` and clean paths, so any host change touches all of them. Internal links are root-relative clean paths (`href="/features"`, `href="/"`).
+
+**After each deploy** run `python3 indexnow.py` to tell Bing and other IndexNow engines the pages changed. The key file is `5be365b17aeed7dc34b179b157fd5c3c.txt` at the root.
 
 ### Open Cloudflare tasks
 
-Verified 2026-09-11. Re-check before acting, since DNS changes.
+Verified 2026-12-07. Re-check before acting, since DNS changes.
 
-1. **Add the apex as a custom domain on the Pages project.** Right now only `www.korrvox.com` is attached (CNAME to `korrvox-landing-page.pages.dev`). The apex still resolves to Fastmail (`103.168.172.52`, `.37`), returns 404 over HTTP, and presents a certificate that does not match the hostname, so `https://korrvox.com` fails to connect at all. Until this is fixed the canonical URL on every page points at a dead address.
-2. **Redirect `www.korrvox.com` to the apex** with a 301, via a Redirect Rule.
-3. **Turn off the SPA catch-all fallback.** Unknown paths currently return 200 with the homepage instead of a 404: `/definitely-not-real-xyz.html` serves `index.html`. That made sense for the old hash-routed single page and is wrong now that the pages are real files. It also hides genuine broken links from search engines.
-4. **Do not touch the Fastmail MX, SPF, or DKIM records.** `info@korrvox.com` runs on this domain and appears on nearly every page. Only the apex A records need to change.
+1. **Make the apex redirect to `www`.** As of 2026-12-07 `https://korrvox.com` still fails to connect (certificate mismatch; the apex resolves to Fastmail). Add a proxied record for the apex and a Redirect Rule `korrvox.com/*` to `https://www.korrvox.com/${1}` (301), so links people type without `www` work.
+2. **SPA catch-all fallback.** Unknown paths returned 200 with the homepage. A root `404.html` was added on 2026-12-07, which makes Cloudflare Pages serve real 404s; re-check after deploy.
+3. **Do not touch the Fastmail MX, SPF, or DKIM records.** `info@korrvox.com` runs on this domain and appears on nearly every page. Only the apex A records need to change.
 
 ## File inventory
 
@@ -49,8 +50,12 @@ Verified 2026-09-11. Re-check before acting, since DNS changes.
 | `assets/img/icon.png` | The app icon at 512px: apple-touch-icon, `og:image`, closing sections |
 | `assets/img/icon-128.png` | The app icon at 128px: favicon and header wordmark |
 | `assets/img/screenshots/*.png` | Four app screenshots, 560x1216 each |
-| `robots.txt` | Allows all crawlers, points at the sitemap |
-| `sitemap.xml` | All seven pages with absolute `https://korrvox.com/` URLs |
+| `404.html` | Not-found page (noindex, root-relative asset paths so it works at any depth) |
+| `assets/img/share.png` | 1200x630 social share card: `og:image` and `twitter:image` on every page |
+| `robots.txt` | Names and welcomes search and AI crawlers (Googlebot, Bingbot, GPTBot, ClaudeBot, PerplexityBot, Applebot and others), points at the sitemap |
+| `sitemap.xml` | All seven pages with `lastmod` and image entries, `https://www.korrvox.com/` clean URLs |
+| `llms.txt` | Plain-text summary of the app for AI assistants, linked from every page head |
+| `indexnow.py`, `<key>.txt` | IndexNow ping script and its key file |
 | `README.md` | Two lines: repo title and subtitle |
 
 ## Design
@@ -110,6 +115,12 @@ Defined as custom properties on `:root` in `assets/css/site.css`.
 
 No web fonts. `--sans` is the system stack (San Francisco on Apple devices), used for everything. `--serif` (`ui-serif`, New York, Georgia) is used in italic for scripture only: `.scripture p`, `.mini-verse`, and `.closing blockquote`.
 
+## Search and AI visibility
+
+Added 2026-12-07. Each page head carries a JSON-LD `<script type="application/ld+json">` block: Home has Organization (Seven Kilo Enterprises LLC), WebSite, MobileApplication (`#app`: free offer, iOS 17.6+, version 1.2, screenshots, feature list, App Store links) and FAQPage; Features, About, Contact, Privacy and Terms have a WebPage-type node plus a BreadcrumbList; How It Works has an Article. Pages also carry `og:image` 1200x630, `twitter:card` `summary_large_image`, the Smart App Banner (`apple-itunes-app`, `app-id=6776199431`), and an `alternate` link to `/llms.txt`.
+
+Home has a visible **FAQ** section (`#faq`, `.details` grid) whose questions and answers match the FAQPage JSON-LD word for word. Change both together. The MobileApplication data has no rating: the App Store listing had no ratings on 2026-12-07, and a rating must never be made up. When the app version changes, update `softwareVersion` and `dateModified` in the Home JSON-LD and the version line in `llms.txt`.
+
 ## Markup and conventions
 
 - **Shared chrome is duplicated, not templated.** The header and footer are copied verbatim into all seven files. This is deliberate: it keeps the site buildless and means nav and footer render without JavaScript. The cost is that changing a nav or footer link means editing seven files. A parity check is `sed -n '/<footer/,/<\/footer>/p' *.html` with `aria-current` stripped; all seven should hash identically.
@@ -134,16 +145,13 @@ No web fonts. `--sans` is the system stack (San Francisco on Apple devices), use
 
 - **Screenshots** live in `assets/img/screenshots/`, named for what they show: `bible-reader.png`, `record-and-loop.png`, `sequencer.png`, `library.png`. All four are 560x1216. Each is rendered inside a `.phone` frame (`.phone--sm` in the screenshots row) and carries explicit `width`/`height` attributes. All but the hero image use `loading="lazy"`.
 - **The app icon** is the light-appearance icon from the Xcode asset catalog, exported at 512px and 128px.
-- All asset references are **relative with no leading slash** (`assets/css/site.css`), so the site works served from a domain root or from a subpath.
+- Asset references in the seven pages are **relative with no leading slash** (`assets/css/site.css`); page links are root-relative (`/features`), so the site must be served from a domain root. `404.html` uses `/assets/...`.
 
 ## Known gaps
 
 Listed only.
 
-- `og:image` is the square app icon on every page. There is no 1200x630 social card.
-- Canonical URLs, `og:url`, and `sitemap.xml` all hardcode `https://korrvox.com/` with `.html` extensions. If the site is served from a different host, or the host rewrites to extensionless URLs, those absolute URLs need updating together.
 - The screenshots are PNGs totalling roughly 725KB. They are lazy-loaded and below the fold, but no WebP or AVIF variant exists and no `srcset` is provided.
 - The How It Works article was not touched in the 1.2 content update. It does not mention Recite Aloud or the other practice modes.
 - **The site contains zero em dashes, deliberately.** All 54 were rewritten into commas, colons, periods, or parentheses so the copy does not read as machine-generated. En dashes survive only in genuine numeric ranges (`0–60` seconds, `Deuteronomy 6:6–7`). Keep new copy em-dash-free; `grep -c '—' *.html` should return 0 for every file.
-- There is no 404 page.
 - The contact form posts to Formspree from the browser with no spam honeypot or rate limit beyond whatever Formspree applies.
