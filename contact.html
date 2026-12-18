@@ -4,6 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Contact · Korrvox</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="description" content="Get in touch with the Korrvox team about app support, bug reports, or feature requests. We read every message."/>
 <meta name="theme-color" content="#06070d"/>
 <link rel="canonical" href="https://www.korrvox.com/contact"/>
@@ -121,13 +122,14 @@
     Message received.<br>Thank you. We'll be in touch soon.
   </div>
   <div class="form-note form-note-err" id="form-err" role="alert" tabindex="-1">
-    Something went wrong. Please email us at <a href="mailto:info@korrvox.com">info@korrvox.com</a>.
+    Something went wrong. Please use the email address below.
   </div>
 
   <section class="support-contact">
     <h2>Prefer email?</h2>
     <p>Write to us directly. There is no ticket system.</p>
-    <a href="mailto:info@korrvox.com">info@korrvox.com</a>
+    <p><button type="button" class="btn btn--ghost" data-show-email="info" hidden>Show email address</button></p>
+    <noscript><p>Turn on JavaScript to see the email address. It is hidden from automated crawlers.</p></noscript>
   </section>
 
 </main>
@@ -153,5 +155,6 @@
 </footer>
 
 <script src="assets/js/site.js"></script>
+<script src="assets/js/contact.js"></script>
 </body>
 </html>

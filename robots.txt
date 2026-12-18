@@ -1,58 +1,96 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: Bingbot
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: GPTBot
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: Claude-User
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: Applebot
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: CCBot
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: YandexBot
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 User-agent: *
 Allow: /
+Disallow: /contact
+Disallow: /assets/js/contact.js
 
 Sitemap: https://www.korrvox.com/sitemap.xml

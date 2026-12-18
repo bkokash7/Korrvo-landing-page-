@@ -4,7 +4,7 @@ Documentation of the Korrvox landing page as it currently exists in this reposit
 
 ## What this site is
 
-A marketing site for **Korrvox**, a scripture memorization app for **iPhone and iPad only** (no Apple Watch version exists, and the site contains no reference to one). The app is built around recording your own voice reading a verse and looping it back. Published by **Seven Kilo Enterprises LLC** (contact `info@korrvox.com`, domain `korrvox.com`). Ships with four public domain Bibles: the King James Version, American Standard Version, Berean Standard Bible, and World English Bible.
+A marketing site for **Korrvox**, a scripture memorization app for **iPhone and iPad only** (no Apple Watch version exists, and the site contains no reference to one). The app is built around recording your own voice reading a verse and looping it back. Published by **Seven Kilo Enterprises LLC** (domain `korrvox.com`). Ships with four public domain Bibles: the King James Version, American Standard Version, Berean Standard Bible, and World English Bible.
 
 **The app is free, and the site says so** (since the 1.2 content update on 2026-11-30): free, no ads, no subscriptions, with an optional tip jar in Settings. The site names no tip amounts. Tips are covered in the Privacy "Tips" section and the Terms "Price, Tips & Refunds" section, both of which follow the wording of the app's own in-app Privacy and Terms screens.
 
@@ -32,7 +32,7 @@ Verified 2026-12-07. Re-check before acting, since DNS changes.
 
 1. **Make the apex redirect to `www`.** As of 2026-12-07 `https://korrvox.com` still fails to connect (certificate mismatch; the apex resolves to Fastmail). Add a proxied record for the apex and a Redirect Rule `korrvox.com/*` to `https://www.korrvox.com/${1}` (301), so links people type without `www` work.
 2. **SPA catch-all fallback.** Unknown paths returned 200 with the homepage. A root `404.html` was added on 2026-12-07, which makes Cloudflare Pages serve real 404s; re-check after deploy.
-3. **Do not touch the Fastmail MX, SPF, or DKIM records.** `info@korrvox.com` runs on this domain and appears on nearly every page. Only the apex A records need to change.
+3. **Do not touch the Fastmail MX, SPF, or DKIM records.** The info mailbox runs on this domain. Only the apex A records need to change.
 
 ## File inventory
 
@@ -44,7 +44,8 @@ Verified 2026-12-07. Re-check before acting, since DNS changes.
 | `about.html` | About the app, developer, and Bible translations |
 | `privacy.html` | Privacy policy |
 | `terms.html` | Terms of use |
-| `contact.html` | Contact form |
+| `contact.html` | Contact form, and the email address behind a "Show email address" button (owner's rule, 18 Dec 2026). Never write the address or a `mailto:` link in any page, structured data or `llms.txt`; link to `/contact`. The page is `noindex`, blocked in `robots.txt` and left out of `sitemap.xml` |
+| `assets/js/contact.js` | Puts the address together in the browser when the button is pressed |
 | `assets/css/site.css` | Every style rule on the site |
 | `assets/js/site.js` | Home page loop demo, copyright year, contact form |
 | `assets/img/icon.png` | The app icon at 512px: apple-touch-icon, `og:image`, closing sections |

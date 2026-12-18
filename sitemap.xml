@@ -27,11 +27,6 @@
     <image:image><image:loc>https://www.korrvox.com/assets/img/icon.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.korrvox.com/contact</loc>
-    <lastmod>2026-12-07</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.korrvox.com/privacy</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.3</priority>
